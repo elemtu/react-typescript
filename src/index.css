@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+@theme {
+  --font-sans: 'Montserrat', sans-serif;
+}
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@layer components {
+  .button {
+    @apply text-xl lg:text-2xl bg-amber-300 text-gray-700 font-bold px-6 py-3 rounded-lg uppercase hover:bg-amber-400;
+  }
+}
+@layer utilities {
+  h1 {
+    @apply text-4xl font-bold mb-4 px-2 pb-6;
+  }
+  h2 {
+    @apply text-3xl font-bold my-4 px-2 py-2 pb-6;
+  }
+  p {
+    @apply text-lg text-gray-700 px-2 mb-6 leading-relaxed;
+  }
+  .card {
+    @apply bg-white rounded-lg md:py-0;
+  }
+  .button {
+    @apply text-xl lg:text-2xl bg-amber-300 text-gray-700 font-bold px-6 py-3 rounded-lg hover:bg-amber-400;
+  }
+  nav {
+    .nav-item {
+      @apply block py-2 px-3 hover:bg-gray-100 rounded-md transition-colors duration-300;
+    }
+  }
+
+  .flex-column-carousel {
+    @apply flex overflow-x-auto snap-x snap-mandatory space-x-4 p-0;
+    .carousel-item {
+      @apply relative overflow-hidden flex-none max-w-[300px] lg:max-w-full lg:w-1/4 snap-center bg-gray-200 p-1 m-0 odd:bg-white even:bg-gray-200;
+    }
+    .carousel-item--overlay {
+      @apply absolute inset-0 bg-black opacity-40 ; 
+    }
+    .carousel-item--link {
+      @apply absolute w-full h-full top-0 left-0 bg-white opacity-0 z-10 transition-opacity duration-300 hover:opacity-20 ;
+    }
+    .carousel-item--copy {
+      @apply absolute inset-0 flex items-center justify-center p-4;
+      h1 {
+        @apply text-white text-2xl font-bold;
+       }
+     }  
+  }
+
+}
+.btn-primary {
+  @apply bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700;
+}
